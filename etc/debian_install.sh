@@ -29,6 +29,19 @@ function get_github_release_version {
   echo "$version"
 }
 
+# flatpak install exits non-zero ("error: App ..., branch ... is already
+# installed") when installing a flatpakref URL for an already-installed app,
+# so skip the install ourselves to keep this script re-runnable under set -e.
+function install_flatpak {
+  local app_id="$1"
+  shift
+  if flatpak list --app --columns=application | grep -qx "$app_id"; then
+    echo "Skipping: $app_id is already installed"
+  else
+    sudo flatpak install --system -y "$@"
+  fi
+}
+
 #------------------------------ install core utils
 
 sudo apt update
@@ -188,16 +201,16 @@ sudo snap refresh
 #------------------------------ flatpak repos
 
 sudo flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-sudo flatpak install --system -y flathub io.github.shiftey.Desktop
-sudo flatpak install --system -y flathub io.kinvolk.Headlamp
-sudo flatpak install --system -y flathub io.podman_desktop.PodmanDesktop
-sudo flatpak install --system -y https://flatpak.ladybird.org/ladybird.flatpakref
+install_flatpak io.github.shiftey.Desktop flathub io.github.shiftey.Desktop
+install_flatpak io.kinvolk.Headlamp flathub io.kinvolk.Headlamp
+install_flatpak io.podman_desktop.PodmanDesktop flathub io.podman_desktop.PodmanDesktop
+install_flatpak org.ladybird.Ladybird https://flatpak.ladybird.org/ladybird.flatpakref
 
 if [ "$DPKG_ARCH" = "amd64" ]; then
-  sudo flatpak install --system -y flathub com.obsproject.Studio
-  sudo flatpak install --system -y flathub com.usebottles.bottles
+  install_flatpak com.obsproject.Studio flathub com.obsproject.Studio
+  install_flatpak com.usebottles.bottles flathub com.usebottles.bottles
 fi
-sudo flatpak install --system -y flathub org.gimp.GIMP
+install_flatpak org.gimp.GIMP flathub org.gimp.GIMP
 sudo flatpak update --system -y
 
 #------------------------------ general init
