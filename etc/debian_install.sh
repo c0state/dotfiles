@@ -191,7 +191,10 @@ sudo flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/
 sudo flatpak install --system -y flathub io.github.shiftey.Desktop
 sudo flatpak install --system -y flathub io.kinvolk.Headlamp
 sudo flatpak install --system -y flathub io.podman_desktop.PodmanDesktop
-sudo flatpak install --system -y https://flatpak.ladybird.org/ladybird.flatpakref
+# Flatpak can fail if the app from a .flatpakref is already installed.
+if ! flatpak info --system "app/org.ladybird.Ladybird/$(flatpak --default-arch)/stable" >/dev/null 2>&1; then
+  sudo flatpak install --system -y https://flatpak.ladybird.org/ladybird.flatpakref
+fi
 
 if [ "$DPKG_ARCH" = "amd64" ]; then
   sudo flatpak install --system -y flathub com.obsproject.Studio
