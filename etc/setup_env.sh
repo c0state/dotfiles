@@ -74,6 +74,8 @@ fi
 # ---------- set up lazyvim
 
 nvim --headless "+Lazy! sync" +qa
+# :TSUpdate discards the task handle needed to wait for parser updates.
+nvim --headless '+lua require("nvim-treesitter").update(nil, { summary = true }):wait()' +qa
 
 # ---------- set up fzf https://github.com/junegunn/fzf
 
