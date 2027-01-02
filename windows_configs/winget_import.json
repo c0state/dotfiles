@@ -131,6 +131,10 @@
           "Comment": "GitHub Copilot desktop app (Microsoft Store package)"
         },
         {
+          "PackageIdentifier": "9PPFK9B2FP5M",
+          "Comment": "Muse from Meta (Microsoft Store package)"
+        },
+        {
           "PackageIdentifier": "9PD7NDB32181",
           "Comment": "Samsung Display Manager (Microsoft Store package)"
         },
